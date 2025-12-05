@@ -1,13 +1,23 @@
 import { Router } from "express";
-import {createUser,getUserDetails} from "../controller/user_controller";
-import { createTask,getTaskres,updateTask } from "../controller/task_controller"; 
+import {Request,Response} from "express";
+import {UserController} from "../controller/user_controller";
 
-const router = Router();
 
-router.post("/users",createUser);
-router.post("/new/task",createTask);
-router.get("/users/:id",getUserDetails)
-router.get("/users_task/:id",getTaskres)
-router.put("/task_update/:id",updateTask)
+// import {createUser,getUserDetails} from "../controller/user_controller";
+// import { createTask,getTaskres,updateTask } from "../controller/task_controller"; 
+export class UserRoute{
+    public path = "/users"
+    public router = Router();
+    public userControllers = new UserController()
 
-export default router;
+    constructor () {
+        this.routemethod();
+    }
+    public routemethod(){
+        this.router.get("/",(req:Request,res:Response)=>{
+            return res.send("Sucess......")})
+        this.router.post("/post",this.userControllers.createUser);
+        this.router.get("/getcallstatus/:id",this.userControllers.getUserDetails)
+    }
+}
+

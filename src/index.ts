@@ -1,10 +1,14 @@
 import "dotenv/config";
 import express from "express";
-import router from "./routes/user_routes";
+import {UserRoute} from "./routes/user_routes";
+import {TaskRoute} from "./routes/task_routes";
 
 const app = express();
 app.use(express.json());
-app.use(router);
+const userRoutess = new UserRoute();
+const taskRoutes = new TaskRoute();
+app.use(userRoutess.path,userRoutess.router);
+app.use(taskRoutes.path,taskRoutes.router)
 
 const PORT = process.env.PORT || 3000;
 
